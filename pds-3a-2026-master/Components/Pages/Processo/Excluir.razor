@@ -1,0 +1,60 @@
+﻿@page "/processos/excluir/{Id:int}"
+@rendermode InteractiveServer
+
+@using AppWebExemplo.DAO
+@using AppWebExemplo.Model
+
+@inject ProcessoDAO dao
+@inject NavigationManager navigation
+<PageTitle>Excluir Processo</PageTitle>
+
+<h2 class="fw-bold mb-4">Excluir Processo</h2>
+
+<div class="custom-table-card p-4">
+
+    @if (processo == null)
+    {
+        <p>Processo não encontrado.</p>
+
+        <a href="/processos" class="btn btn-secondary">
+            Voltar
+        </a>
+    }
+    else
+    {
+        <p>Deseja realmente excluir este processo?</p>
+
+        <p><strong>Número:</strong> @processo.Numero</p>
+        <p><strong>Interessado:</strong> @processo.Interessado</p>
+        <p><strong>Assunto:</strong> @processo.Assunto</p>
+        <p><strong>Situação:</strong> @processo.Situacao</p>
+
+        <button type="button" class="btn btn-danger"
+                @onclick="ConfirmarExclusao">
+            <i class="bi bi-trash"></i> Confirmar exclusão
+        </button>
+
+        <a href="/processos" class="btn btn-secondary ms-2">
+            Cancelar
+        </a>
+    }
+
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Processo? processo;
+
+    protected override void OnInitialized()
+    {
+        processo = dao.ObterPorId(Id);
+    }
+
+    private void ConfirmarExclusao()
+    {
+        dao.Excluir(Id);
+        navigation.NavigateTo("/processos", true);
+    }
+}
